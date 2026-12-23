@@ -1,0 +1,1802 @@
+[
+    {
+        "sitename": "宜蘭",
+        "uvi": "2.78",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "3.85",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "5.63",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "3.94",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "2.04",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "5.23",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "3.33",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "2.32",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "2.34",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "4.52",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "4.03",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "3.72",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "1.81",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "1.10",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "花蓮",
+        "uvi": "2.06",
+        "unit": "中央氣象署",
+        "county": "花蓮縣",
+        "wgs84_lon": "121,36,48",
+        "wgs84_lat": "23,58,30",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "新北",
+        "uvi": "3.31",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,31,31",
+        "wgs84_lat": "24,57,33",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "馬祖",
+        "uvi": "4.27",
+        "unit": "中央氣象署",
+        "county": "連江縣",
+        "wgs84_lon": "119,55,23",
+        "wgs84_lat": "26,10,10",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "鞍部",
+        "uvi": "2.72",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,31,47",
+        "wgs84_lat": "25,10,57",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "淡水",
+        "uvi": "3.09",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,26,56",
+        "wgs84_lat": "25,09,54",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "陽明山",
+        "uvi": "3.11",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,32,40",
+        "wgs84_lat": "25,09,43",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "臺北",
+        "uvi": "2.82",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,30,53",
+        "wgs84_lat": "25,02,16",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "彭佳嶼",
+        "uvi": "3.46",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "122,04,47",
+        "wgs84_lat": "25,37,41",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "基隆",
+        "uvi": "2.14",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "121,44,26",
+        "wgs84_lat": "25,07,60",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "東吉島",
+        "uvi": "4.28",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,40,03",
+        "wgs84_lat": "23,15,26",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "金門",
+        "uvi": "2.73",
+        "unit": "中央氣象署",
+        "county": "金門縣",
+        "wgs84_lon": "118,17,21",
+        "wgs84_lat": "24,24,26",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "田中",
+        "uvi": "4.66",
+        "unit": "中央氣象署",
+        "county": "彰化縣",
+        "wgs84_lon": "120,34,53",
+        "wgs84_lat": "23,52,26",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "澎湖",
+        "uvi": "1.65",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,33,47",
+        "wgs84_lat": "23,33,56",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "古坑",
+        "uvi": "4.61",
+        "unit": "中央氣象署",
+        "county": "雲林縣",
+        "wgs84_lon": "120,33,07",
+        "wgs84_lat": "23,38,01",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "後龍",
+        "uvi": "3.72",
+        "unit": "中央氣象署",
+        "county": "苗栗縣",
+        "wgs84_lon": "120,49,55",
+        "wgs84_lat": "24,38,55",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "永康",
+        "uvi": "3.85",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,14,12",
+        "wgs84_lat": "23,02,18",
+        "datacreationdate": "2026-12-23 11:00"
+    },
+    {
+        "sitename": "鹿林山",
+        "uvi": "2.8",
+        "unit": "環境部",
+        "county": "嘉義縣",
+        "wgs84_lon": "120.85985238",
+        "wgs84_lat": "23.4720725",
+        "datacreationdate": "2026-12-23 11:00:00"
+    },
+    {
+        "sitename": "宜蘭",
+        "uvi": "1.61",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "2.37",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "4.17",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "2.30",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "1.13",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "3.67",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "2.67",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "1.57",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "1.62",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "3.00",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "3.48",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "2.31",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "1.11",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "0.86",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "花蓮",
+        "uvi": "1.48",
+        "unit": "中央氣象署",
+        "county": "花蓮縣",
+        "wgs84_lon": "121,36,48",
+        "wgs84_lat": "23,58,30",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "新北",
+        "uvi": "1.66",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,31,31",
+        "wgs84_lat": "24,57,33",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "馬祖",
+        "uvi": "2.56",
+        "unit": "中央氣象署",
+        "county": "連江縣",
+        "wgs84_lon": "119,55,23",
+        "wgs84_lat": "26,10,10",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "鞍部",
+        "uvi": "1.77",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,31,47",
+        "wgs84_lat": "25,10,57",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "淡水",
+        "uvi": "1.95",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,26,56",
+        "wgs84_lat": "25,09,54",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "陽明山",
+        "uvi": "1.94",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,32,40",
+        "wgs84_lat": "25,09,43",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "臺北",
+        "uvi": "1.61",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,30,53",
+        "wgs84_lat": "25,02,16",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "彭佳嶼",
+        "uvi": "2.13",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "122,04,47",
+        "wgs84_lat": "25,37,41",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "基隆",
+        "uvi": "1.91",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "121,44,26",
+        "wgs84_lat": "25,07,60",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "東吉島",
+        "uvi": "2.10",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,40,03",
+        "wgs84_lat": "23,15,26",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "金門",
+        "uvi": "1.99",
+        "unit": "中央氣象署",
+        "county": "金門縣",
+        "wgs84_lon": "118,17,21",
+        "wgs84_lat": "24,24,26",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "田中",
+        "uvi": "2.75",
+        "unit": "中央氣象署",
+        "county": "彰化縣",
+        "wgs84_lon": "120,34,53",
+        "wgs84_lat": "23,52,26",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "澎湖",
+        "uvi": "1.72",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,33,47",
+        "wgs84_lat": "23,33,56",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "古坑",
+        "uvi": "2.68",
+        "unit": "中央氣象署",
+        "county": "雲林縣",
+        "wgs84_lon": "120,33,07",
+        "wgs84_lat": "23,38,01",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "後龍",
+        "uvi": "1.02",
+        "unit": "中央氣象署",
+        "county": "苗栗縣",
+        "wgs84_lon": "120,49,55",
+        "wgs84_lat": "24,38,55",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "永康",
+        "uvi": "2.28",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,14,12",
+        "wgs84_lat": "23,02,18",
+        "datacreationdate": "2026-12-23 10:00"
+    },
+    {
+        "sitename": "鹿林山",
+        "uvi": "2.8",
+        "unit": "環境部",
+        "county": "嘉義縣",
+        "wgs84_lon": "120.85985238",
+        "wgs84_lat": "23.4720725",
+        "datacreationdate": "2026-12-23 10:00:00"
+    },
+    {
+        "sitename": "宜蘭",
+        "uvi": "0.56",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "1.04",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "2.09",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "1.10",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "0.68",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "1.26",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "1.29",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "0.73",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "0.65",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "1.35",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "1.24",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "0.98",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "0.61",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "0.41",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "花蓮",
+        "uvi": "0.65",
+        "unit": "中央氣象署",
+        "county": "花蓮縣",
+        "wgs84_lon": "121,36,48",
+        "wgs84_lat": "23,58,30",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "新北",
+        "uvi": "0.58",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,31,31",
+        "wgs84_lat": "24,57,33",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "馬祖",
+        "uvi": "1.02",
+        "unit": "中央氣象署",
+        "county": "連江縣",
+        "wgs84_lon": "119,55,23",
+        "wgs84_lat": "26,10,10",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "鞍部",
+        "uvi": "0.84",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,31,47",
+        "wgs84_lat": "25,10,57",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "淡水",
+        "uvi": "0.94",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,26,56",
+        "wgs84_lat": "25,09,54",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "陽明山",
+        "uvi": "0.92",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,32,40",
+        "wgs84_lat": "25,09,43",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "臺北",
+        "uvi": "0.71",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,30,53",
+        "wgs84_lat": "25,02,16",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "彭佳嶼",
+        "uvi": "1.04",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "122,04,47",
+        "wgs84_lat": "25,37,41",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "基隆",
+        "uvi": "0.95",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "121,44,26",
+        "wgs84_lat": "25,07,60",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "東吉島",
+        "uvi": "1.23",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,40,03",
+        "wgs84_lat": "23,15,26",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "金門",
+        "uvi": "0.61",
+        "unit": "中央氣象署",
+        "county": "金門縣",
+        "wgs84_lon": "118,17,21",
+        "wgs84_lat": "24,24,26",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "田中",
+        "uvi": "1.19",
+        "unit": "中央氣象署",
+        "county": "彰化縣",
+        "wgs84_lon": "120,34,53",
+        "wgs84_lat": "23,52,26",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "澎湖",
+        "uvi": "0.88",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,33,47",
+        "wgs84_lat": "23,33,56",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "古坑",
+        "uvi": "1.22",
+        "unit": "中央氣象署",
+        "county": "雲林縣",
+        "wgs84_lon": "120,33,07",
+        "wgs84_lat": "23,38,01",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "後龍",
+        "uvi": "0.60",
+        "unit": "中央氣象署",
+        "county": "苗栗縣",
+        "wgs84_lon": "120,49,55",
+        "wgs84_lat": "24,38,55",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "永康",
+        "uvi": "1.06",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,14,12",
+        "wgs84_lat": "23,02,18",
+        "datacreationdate": "2026-12-23 09:00"
+    },
+    {
+        "sitename": "鹿林山",
+        "uvi": "1.2",
+        "unit": "環境部",
+        "county": "嘉義縣",
+        "wgs84_lon": "120.85985238",
+        "wgs84_lat": "23.4720725",
+        "datacreationdate": "2026-12-23 09:00:00"
+    },
+    {
+        "sitename": "宜蘭",
+        "uvi": "0.14",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "0.29",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "0.54",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "0.25",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "0.15",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "0.28",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "0.36",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "0.18",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "0.18",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "0.16",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "0.30",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "0.30",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "0.16",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "0.10",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "花蓮",
+        "uvi": "0.17",
+        "unit": "中央氣象署",
+        "county": "花蓮縣",
+        "wgs84_lon": "121,36,48",
+        "wgs84_lat": "23,58,30",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "新北",
+        "uvi": "0.05",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,31,31",
+        "wgs84_lat": "24,57,33",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "馬祖",
+        "uvi": "0.20",
+        "unit": "中央氣象署",
+        "county": "連江縣",
+        "wgs84_lon": "119,55,23",
+        "wgs84_lat": "26,10,10",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "鞍部",
+        "uvi": "0.18",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,31,47",
+        "wgs84_lat": "25,10,57",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "淡水",
+        "uvi": "0.19",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,26,56",
+        "wgs84_lat": "25,09,54",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "陽明山",
+        "uvi": "0.20",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,32,40",
+        "wgs84_lat": "25,09,43",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "臺北",
+        "uvi": "0.14",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,30,53",
+        "wgs84_lat": "25,02,16",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "彭佳嶼",
+        "uvi": "0.24",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "122,04,47",
+        "wgs84_lat": "25,37,41",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "基隆",
+        "uvi": "0.21",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "121,44,26",
+        "wgs84_lat": "25,07,60",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "東吉島",
+        "uvi": "0.35",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,40,03",
+        "wgs84_lat": "23,15,26",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "金門",
+        "uvi": "0.11",
+        "unit": "中央氣象署",
+        "county": "金門縣",
+        "wgs84_lon": "118,17,21",
+        "wgs84_lat": "24,24,26",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "田中",
+        "uvi": "0.24",
+        "unit": "中央氣象署",
+        "county": "彰化縣",
+        "wgs84_lon": "120,34,53",
+        "wgs84_lat": "23,52,26",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "澎湖",
+        "uvi": "0.13",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,33,47",
+        "wgs84_lat": "23,33,56",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "古坑",
+        "uvi": "0.27",
+        "unit": "中央氣象署",
+        "county": "雲林縣",
+        "wgs84_lon": "120,33,07",
+        "wgs84_lat": "23,38,01",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "後龍",
+        "uvi": "0.15",
+        "unit": "中央氣象署",
+        "county": "苗栗縣",
+        "wgs84_lon": "120,49,55",
+        "wgs84_lat": "24,38,55",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "永康",
+        "uvi": "0.23",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,14,12",
+        "wgs84_lat": "23,02,18",
+        "datacreationdate": "2026-12-23 08:00"
+    },
+    {
+        "sitename": "鹿林山",
+        "uvi": "0.3",
+        "unit": "環境部",
+        "county": "嘉義縣",
+        "wgs84_lon": "120.85985238",
+        "wgs84_lat": "23.4720725",
+        "datacreationdate": "2026-12-23 08:00:00"
+    },
+    {
+        "sitename": "宜蘭",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "0.02",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "0.03",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "0.02",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "0.02",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "花蓮",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "花蓮縣",
+        "wgs84_lon": "121,36,48",
+        "wgs84_lat": "23,58,30",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "新北",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,31,31",
+        "wgs84_lat": "24,57,33",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "馬祖",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "連江縣",
+        "wgs84_lon": "119,55,23",
+        "wgs84_lat": "26,10,10",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "鞍部",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,31,47",
+        "wgs84_lat": "25,10,57",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "淡水",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,26,56",
+        "wgs84_lat": "25,09,54",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "陽明山",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,32,40",
+        "wgs84_lat": "25,09,43",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "臺北",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,30,53",
+        "wgs84_lat": "25,02,16",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "彭佳嶼",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "122,04,47",
+        "wgs84_lat": "25,37,41",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "基隆",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "121,44,26",
+        "wgs84_lat": "25,07,60",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "東吉島",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,40,03",
+        "wgs84_lat": "23,15,26",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "金門",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "金門縣",
+        "wgs84_lon": "118,17,21",
+        "wgs84_lat": "24,24,26",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "田中",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "彰化縣",
+        "wgs84_lon": "120,34,53",
+        "wgs84_lat": "23,52,26",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "澎湖",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,33,47",
+        "wgs84_lat": "23,33,56",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "古坑",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "雲林縣",
+        "wgs84_lon": "120,33,07",
+        "wgs84_lat": "23,38,01",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "後龍",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "苗栗縣",
+        "wgs84_lon": "120,49,55",
+        "wgs84_lat": "24,38,55",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "永康",
+        "uvi": "0.01",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,14,12",
+        "wgs84_lat": "23,02,18",
+        "datacreationdate": "2026-12-23 07:00"
+    },
+    {
+        "sitename": "鹿林山",
+        "uvi": "0",
+        "unit": "環境部",
+        "county": "嘉義縣",
+        "wgs84_lon": "120.85985238",
+        "wgs84_lat": "23.4720725",
+        "datacreationdate": "2026-12-23 07:00:00"
+    },
+    {
+        "sitename": "宜蘭",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "花蓮",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "花蓮縣",
+        "wgs84_lon": "121,36,48",
+        "wgs84_lat": "23,58,30",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "新北",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,31,31",
+        "wgs84_lat": "24,57,33",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "馬祖",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "連江縣",
+        "wgs84_lon": "119,55,23",
+        "wgs84_lat": "26,10,10",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "鞍部",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,31,47",
+        "wgs84_lat": "25,10,57",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "淡水",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "新北市",
+        "wgs84_lon": "121,26,56",
+        "wgs84_lat": "25,09,54",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "陽明山",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,32,40",
+        "wgs84_lat": "25,09,43",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "臺北",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺北市",
+        "wgs84_lon": "121,30,53",
+        "wgs84_lat": "25,02,16",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "彭佳嶼",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "122,04,47",
+        "wgs84_lat": "25,37,41",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "基隆",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "基隆市",
+        "wgs84_lon": "121,44,26",
+        "wgs84_lat": "25,07,60",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "東吉島",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,40,03",
+        "wgs84_lat": "23,15,26",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "金門",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "金門縣",
+        "wgs84_lon": "118,17,21",
+        "wgs84_lat": "24,24,26",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "田中",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "彰化縣",
+        "wgs84_lon": "120,34,53",
+        "wgs84_lat": "23,52,26",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "澎湖",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "澎湖縣",
+        "wgs84_lon": "119,33,47",
+        "wgs84_lat": "23,33,56",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "古坑",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "雲林縣",
+        "wgs84_lon": "120,33,07",
+        "wgs84_lat": "23,38,01",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "後龍",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "苗栗縣",
+        "wgs84_lon": "120,49,55",
+        "wgs84_lat": "24,38,55",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "永康",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,14,12",
+        "wgs84_lat": "23,02,18",
+        "datacreationdate": "2026-12-23 06:00"
+    },
+    {
+        "sitename": "鹿林山",
+        "uvi": "0",
+        "unit": "環境部",
+        "county": "嘉義縣",
+        "wgs84_lon": "120.85985238",
+        "wgs84_lat": "23.4720725",
+        "datacreationdate": "2026-12-23 06:00:00"
+    },
+    {
+        "sitename": "宜蘭",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "宜蘭縣",
+        "wgs84_lon": "121,45,24",
+        "wgs84_lat": "24,45,50",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "大武",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "120,54,13",
+        "wgs84_lat": "22,21,21",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "玉山",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,57,34",
+        "wgs84_lat": "23,29,14",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "臺南",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺南市",
+        "wgs84_lon": "120,12,18",
+        "wgs84_lat": "22,59,36",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "新竹",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "新竹縣",
+        "wgs84_lon": "121,00,52",
+        "wgs84_lat": "24,49,43",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "日月潭",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "南投縣",
+        "wgs84_lon": "120,54,29",
+        "wgs84_lat": "23,52,53",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "恆春",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "屏東縣",
+        "wgs84_lon": "120,44,47",
+        "wgs84_lat": "22,00,14",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "臺東",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,09,17",
+        "wgs84_lat": "22,45,08",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "成功",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,22,24",
+        "wgs84_lat": "23,05,51",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "臺中",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺中市",
+        "wgs84_lon": "120,41,03",
+        "wgs84_lat": "24,08,45",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "嘉義",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "嘉義市",
+        "wgs84_lon": "120,25,58",
+        "wgs84_lat": "23,29,45",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "高雄",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "高雄市",
+        "wgs84_lon": "120,18,45",
+        "wgs84_lat": "22,43,50",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "新屋",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "桃園市",
+        "wgs84_lon": "121,02,51",
+        "wgs84_lat": "25,00,24",
+        "datacreationdate": "2026-12-23 05:00"
+    },
+    {
+        "sitename": "蘭嶼",
+        "uvi": "0.00",
+        "unit": "中央氣象署",
+        "county": "臺東縣",
+        "wgs84_lon": "121,33,30",
+        "wgs84_lat": "22,02,13",
+        "datacreationdate": "2026-12-23 05:00"
+    }
+]

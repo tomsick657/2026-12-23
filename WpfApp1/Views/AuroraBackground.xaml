@@ -1,0 +1,140 @@
+<UserControl x:Class="WpfApp1.Views.AuroraBackground"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False"
+             ClipToBounds="True">
+    <UserControl.Resources>
+        <!-- 緩慢飄移極光光球動畫（限制 30 FPS 平衡華麗質感與 GPU 功耗） -->
+        <Storyboard x:Key="AuroraFlowStoryboard" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30">
+            <DoubleAnimation Storyboard.TargetName="Orb1Transform" Storyboard.TargetProperty="X"
+                             From="-60" To="180" Duration="0:0:18">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="Orb1Transform" Storyboard.TargetProperty="Y"
+                             From="-40" To="110" Duration="0:0:15">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="Orb2Transform" Storyboard.TargetProperty="X"
+                             From="40" To="-160" Duration="0:0:22">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="Orb2Transform" Storyboard.TargetProperty="Y"
+                             From="20" To="-90" Duration="0:0:19">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="Orb3Transform" Storyboard.TargetProperty="X"
+                             From="-80" To="140" Duration="0:0:25">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="Orb3Transform" Storyboard.TargetProperty="Y"
+                             From="60" To="-100" Duration="0:0:20">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="Orb4Transform" Storyboard.TargetProperty="X"
+                             From="60" To="-120" Duration="0:0:21">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="Orb4Transform" Storyboard.TargetProperty="Y"
+                             From="-50" To="95" Duration="0:0:17">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- 基礎冰藍白極光漸層底色 -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#E2EEFA" Offset="0.0"/>
+                    <GradientStop Color="#EEF4FC" Offset="0.48"/>
+                    <GradientStop Color="#E3F2F2" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- 獨立極光光球層：僅對此層套用 BlurEffect 與 BitmapCache，前景文字與表格保持 100% 銳利 -->
+        <Canvas x:Name="OrbLayer">
+            <Canvas.CacheMode>
+                <BitmapCache EnableClearType="False" RenderAtScale="0.5"/>
+            </Canvas.CacheMode>
+            <Canvas.Effect>
+                <BlurEffect x:Name="AuroraBlur" Radius="70" RenderingBias="Performance"/>
+            </Canvas.Effect>
+
+            <!-- 光球 1：冰晶青 -->
+            <Ellipse Width="560" Height="560" Canvas.Left="-120" Canvas.Top="-140" Opacity="0.52">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orb1Transform"/>
+                </Ellipse.RenderTransform>
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#38BDF8" Offset="0.0"/>
+                        <GradientStop Color="#0038BDF8" Offset="1.0"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- 光球 2：藍寶石 -->
+            <Ellipse Width="620" Height="620" Canvas.Left="680" Canvas.Top="-180" Opacity="0.44">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orb2Transform"/>
+                </Ellipse.RenderTransform>
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#3B82F6" Offset="0.0"/>
+                        <GradientStop Color="#003B82F6" Offset="1.0"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- 光球 3：薄荷綠 -->
+            <Ellipse Width="540" Height="540" Canvas.Left="180" Canvas.Top="360" Opacity="0.42">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orb3Transform"/>
+                </Ellipse.RenderTransform>
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#2DD4BF" Offset="0.0"/>
+                        <GradientStop Color="#002DD4BF" Offset="1.0"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- 光球 4：柔薰衣草 -->
+            <Ellipse Width="500" Height="500" Canvas.Left="860" Canvas.Top="340" Opacity="0.38">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orb4Transform"/>
+                </Ellipse.RenderTransform>
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#A78BFA" Offset="0.0"/>
+                        <GradientStop Color="#00A78BFA" Offset="1.0"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+        </Canvas>
+
+        <!-- 輕量微顆粒磨砂噪點貼圖層（程式於啟動時合成 64x64 WriteableBitmap，模擬玻璃光學折射微紋理） -->
+        <Rectangle x:Name="NoiseOverlay" Opacity="0.032"/>
+    </Grid>
+</UserControl>

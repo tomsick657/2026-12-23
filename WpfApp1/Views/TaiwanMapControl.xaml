@@ -1,0 +1,53 @@
+<UserControl x:Class="WpfApp1.Views.TaiwanMapControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#EFF6FF">
+    <Grid>
+        <Canvas x:Name="MapCanvas" ClipToBounds="True" SizeChanged="MapCanvas_SizeChanged"/>
+
+        <!-- 右下角圖例卡 -->
+        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Margin="12" Padding="10,8" Background="#EEFFFFFF"
+                BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6">
+            <StackPanel>
+                <TextBlock Text="台灣測站分佈圖例（離線向量投影）" FontSize="11" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,4"/>
+                <WrapPanel MaxWidth="230">
+                    <StackPanel Orientation="Horizontal" Margin="0,1,8,1">
+                        <Ellipse Width="9" Height="9" Fill="#2E7D32" Margin="0,0,4,0"/>
+                        <TextBlock Text="良好/低" FontSize="10.5" Foreground="#334155"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,1,8,1">
+                        <Ellipse Width="9" Height="9" Fill="#F9A825" Margin="0,0,4,0"/>
+                        <TextBlock Text="普通/中" FontSize="10.5" Foreground="#334155"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,1,8,1">
+                        <Ellipse Width="9" Height="9" Fill="#EF6C00" Margin="0,0,4,0"/>
+                        <TextBlock Text="敏感/高" FontSize="10.5" Foreground="#334155"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,1,8,1">
+                        <Ellipse Width="9" Height="9" Fill="#C62828" Margin="0,0,4,0"/>
+                        <TextBlock Text="不健康/過量" FontSize="10.5" Foreground="#334155"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,1,8,1">
+                        <Ellipse Width="9" Height="9" Fill="#6A1B9A" Margin="0,0,4,0"/>
+                        <TextBlock Text="非常/危險" FontSize="10.5" Foreground="#334155"/>
+                    </StackPanel>
+                </WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <Ellipse Width="10" Height="10" Fill="Transparent" Stroke="#C62828" StrokeThickness="2" Margin="0,0,4,0"/>
+                    <TextBlock Text="紅圈 = 超標警戒" FontSize="10.5" Foreground="#B91C1C" Margin="0,0,10,0"/>
+                    <TextBlock Text="★" FontSize="11" Foreground="#D97706" Margin="0,0,2,0"/>
+                    <TextBlock Text="關注測站" FontSize="10.5" Foreground="#92400E"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 左上角操作提示 -->
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="10" Padding="8,4" Background="#DDFFFFFF"
+                BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4">
+            <TextBlock x:Name="CountOverlayText" Text="共 0 個地理測站（懸停查看數值，點擊聚焦測站）"
+                       FontSize="11" Foreground="#334155"/>
+        </Border>
+    </Grid>
+</UserControl>

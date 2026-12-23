@@ -1,0 +1,708 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+        xmlns:views="clr-namespace:WpfApp1.Views"
+        xmlns:helpers="clr-namespace:WpfApp1.Helpers"
+        mc:Ignorable="d"
+        Title="台灣環境開放資料即時監測與分析系統 v2.2 — Liquid Glass"
+        Height="780" Width="1280" MinHeight="600" MinWidth="960"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#E8F1FB"
+        FontFamily="Microsoft JhengHei UI"
+        Loaded="Window_Loaded">
+
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding RefreshAllCommand}"/>
+        <KeyBinding Modifiers="Control" Key="E" Command="{Binding OpenExportDialogCommand}"/>
+        <KeyBinding Modifiers="Control" Key="OemComma" Command="{Binding OpenSettingsDialogCommand}"/>
+        <KeyBinding Modifiers="Control" Key="A" Command="{Binding SelectAllFilteredCommand}"/>
+    </Window.InputBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 最底層：獨立動態極光柔焦底圖（僅此層套用 BlurEffect 與 BitmapCache，前景保持 100% 銳利） -->
+        <views:AuroraBackground x:Name="AuroraBg" Grid.Row="0" Grid.RowSpan="6"/>
+
+        <!-- 列 0：頂部深藍極光磨砂玻璃工具列（支援拖曳空白處移動視窗） -->
+        <Border Grid.Row="0" Background="{StaticResource GlassHeaderBackgroundBrush}"
+                BorderBrush="#44FFFFFF" BorderThickness="0,0,0,1" Padding="14,10"
+                MouseLeftButtonDown="HeaderBorder_MouseLeftButtonDown">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 第一排：標題、資料集切換、核心操作按鈕 -->
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                        <Border Background="#38FFFFFF" BorderBrush="#88FFFFFF" BorderThickness="1"
+                                CornerRadius="8" Padding="8,4" Margin="0,0,10,0">
+                            <TextBlock Text="ENV v2.2" Foreground="White" FontWeight="Bold" FontSize="12"/>
+                        </Border>
+                        <TextBlock Text="台灣環境開放資料即時監測與分析系統"
+                                   Foreground="White" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- 資料集切換（液態膠囊分段控制） -->
+                    <Border DockPanel.Dock="Left" Background="#28FFFFFF" BorderBrush="#55FFFFFF" BorderThickness="1"
+                            CornerRadius="9" Padding="3" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Content="即時 AQI" GroupName="DatasetGroup" Style="{StaticResource GlassSegmentRadioStyle}"
+                                         IsChecked="{Binding SelectedDataset, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=AqiRealtime}"/>
+                            <RadioButton Content="紫外線 UVI" GroupName="DatasetGroup" Style="{StaticResource GlassSegmentRadioStyle}"
+                                         IsChecked="{Binding SelectedDataset, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=UvRealtime}"/>
+                            <RadioButton Content="歷史趨勢" GroupName="DatasetGroup" Style="{StaticResource GlassSegmentRadioStyle}"
+                                         IsChecked="{Binding SelectedDataset, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=AqiHistory}"/>
+                            <RadioButton Content="縣市綜合比較" GroupName="DatasetGroup" Style="{StaticResource GlassSegmentRadioStyle}"
+                                         IsChecked="{Binding SelectedDataset, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=CountySummary}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 右側操作按鈕 -->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{Binding VisualModeButtonText}" Command="{Binding ToggleVisualModeCommand}"
+                                Style="{StaticResource HeaderGlassButtonStyle}" Margin="0,0,7,0"
+                                ToolTip="切換「液態玻璃動態特效」與「高效能／省電模式」"/>
+                        <Button Content="立即更新 (F5)" Command="{Binding RefreshAllCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,7,0"/>
+                        <Button Content="{Binding CheckedBadgeText}" Command="{Binding OpenExportDialogCommand}"
+                                Style="{StaticResource AccentButtonStyle}" Margin="0,0,7,0"/>
+                        <Button Content="自動更新" Command="{Binding ToggleAutoRefreshCommand}"
+                                Style="{StaticResource HeaderGlassButtonStyle}" Margin="0,0,7,0"/>
+                        <Button Content="系統設定" Command="{Binding OpenSettingsDialogCommand}"
+                                Style="{StaticResource HeaderGlassButtonStyle}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- 第二排：承襲 ver2 自訂 AQI 端點網址列（便於測試無效端點與檢視來源） -->
+                <Grid Grid.Row="1" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="AQI API 網址：" Foreground="#BBDEFB" FontSize="12"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox Grid.Column="1" Text="{Binding CustomUrl, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Consolas" FontSize="11.5" Padding="6,4"
+                             Background="#E3F2FD" BorderBrush="#90CAF9" Foreground="#0D47A1"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ThresholdSummaryText}"
+                               Foreground="#FFE082" FontSize="12" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- 列 1：降級／例外警示橫幅（條件顯示） -->
+        <Border Grid.Row="1" Visibility="{Binding IsFallbackBannerVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                Background="{StaticResource WarningBgBrush}" BorderBrush="{StaticResource WarningBorderBrush}"
+                BorderThickness="0,0,0,1" Padding="14,7">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+                    <Button Content="重試連線" Command="{Binding RefreshAllCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}" Padding="9,3" Margin="0,0,6,0" FontSize="12"/>
+                    <Button Content="手動載入 JSON" Command="{Binding LoadManualJsonCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}" Padding="9,3" FontSize="12"/>
+                </StackPanel>
+                <TextBlock Text="{Binding FallbackBannerText}" Foreground="#92400E" FontSize="12.5"
+                           FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+
+        <!-- 列 2：KPI 儀表板摘要卡片列 -->
+        <Grid Grid.Row="2" Margin="12,10,4,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource KpiCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="顯示 / 總筆數" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding KpiCountText}" FontSize="22" FontWeight="Bold" Foreground="#1565C0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource KpiCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="平均 AQI" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding KpiAvgAqiText}" FontSize="22" FontWeight="Bold" Foreground="#00897B"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource KpiCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="最高數值 / 測站" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding KpiMaxAqiText}" FontSize="22" FontWeight="Bold" Foreground="#EF6C00" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding KpiMaxAqiSiteText}" FontSize="12" Foreground="#475569" VerticalAlignment="Bottom" Margin="0,0,0,3" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Style="{StaticResource KpiCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="超標警戒數" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding KpiAlertCountText}" FontSize="22" FontWeight="Bold" Foreground="#C62828"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" Style="{StaticResource KpiCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="平均 UVI（關聯）" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding KpiAvgUviText}" FontSize="22" FontWeight="Bold" Foreground="#6A1B9A"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="5" Style="{StaticResource KpiCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="已勾選匯出筆數" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding CheckedCount}" FontSize="22" FontWeight="Bold" Foreground="#0F766E"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 列 3：多條件篩選與排序列（液態玻璃） -->
+        <Border Grid.Row="3" Style="{StaticResource GlassPanelStyle}"
+                Margin="12,0,12,8" Padding="11,7">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="關鍵字：" VerticalAlignment="Center" Margin="0,0,3,0" FontSize="12"/>
+                <TextBox x:Name="SearchTextBox" Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}"
+                         Width="120" Padding="5,3" Margin="0,0,9,0" FontSize="12"
+                         ToolTip="搜尋測站名稱、縣市或主要污染物 (Ctrl+F)"/>
+
+                <TextBlock Text="縣市：" VerticalAlignment="Center" Margin="0,0,3,0" FontSize="12"/>
+                <ComboBox ItemsSource="{Binding CountyOptions}" SelectedItem="{Binding SelectedCounty}"
+                          Width="92" Margin="0,0,9,0" FontSize="12"/>
+
+                <StackPanel Orientation="Horizontal" Visibility="{Binding CanUseLevelFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="等級：" VerticalAlignment="Center" Margin="0,0,3,0" FontSize="12"/>
+                    <ComboBox ItemsSource="{Binding LevelOptions}" SelectedItem="{Binding SelectedLevel}"
+                              Width="118" Margin="0,0,9,0" FontSize="12"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Visibility="{Binding CanUseHistorySiteFilter, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="測站：" VerticalAlignment="Center" Margin="0,0,3,0" FontSize="12"/>
+                    <ComboBox ItemsSource="{Binding HistorySiteOptions}" SelectedItem="{Binding SelectedHistorySite}"
+                              Width="92" Margin="0,0,9,0" FontSize="12"/>
+                </StackPanel>
+
+                <TextBlock Text="{Binding ValueRangeLabel}" VerticalAlignment="Center" Margin="0,0,3,0" FontSize="12"/>
+                <TextBox Text="{Binding MinValueText, UpdateSourceTrigger=PropertyChanged}" Width="40" Padding="4,3" FontSize="12" ToolTip="最小值"/>
+                <TextBlock Text="~" VerticalAlignment="Center" Margin="2,0" FontSize="12"/>
+                <TextBox Text="{Binding MaxValueText, UpdateSourceTrigger=PropertyChanged}" Width="40" Padding="4,3" Margin="0,0,9,0" FontSize="12" ToolTip="最大值"/>
+
+                <CheckBox Content="僅看超標" IsChecked="{Binding OnlyAlerts}" VerticalAlignment="Center"
+                          FontWeight="SemiBold" Foreground="#C62828" Margin="0,0,8,0" FontSize="12"/>
+
+                <CheckBox Content="僅看關注 ★" IsChecked="{Binding OnlyFavorites}" VerticalAlignment="Center"
+                          FontWeight="SemiBold" Foreground="#B45309" Margin="0,0,9,0" FontSize="12"
+                          ToolTip="僅顯示已釘選為關注的測站"/>
+
+                <TextBlock Text="排序：" VerticalAlignment="Center" Margin="0,0,3,0" FontSize="12"/>
+                <ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSortBy}"
+                          Width="92" Margin="0,0,4,0" FontSize="12"/>
+                <Button Command="{Binding ToggleSortDirectionCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                        Padding="7,3" Margin="0,0,7,0" FontSize="11.5">
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="↑ 升冪"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SortDescending}" Value="True">
+                                        <Setter Property="Text" Value="↓ 降冪"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Button>
+
+                <Button Content="重設篩選" Command="{Binding ResetFiltersCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" Padding="10,3" FontSize="12"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- 列 4：主工作區（左側資料表/JSON，右側 LiveCharts2 圖表；含流體轉場） -->
+        <Grid Grid.Row="4" Margin="12,0,12,8" helpers:GlassEffects.EnableEntranceTransition="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*" MinWidth="360"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="1.1*" MinWidth="360"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左側：TabControl（資料明細表 + 原始 JSON + 警示日誌） -->
+            <Border Grid.Column="0" Style="{StaticResource GlassPanelStyle}" Padding="6">
+                <TabControl BorderThickness="0" Background="Transparent">
+                    <TabItem Header="資料明細表（支援勾選匯出）" FontSize="12.5" FontWeight="SemiBold">
+                        <Grid Margin="2,6,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 勾選快捷列 -->
+                            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="全選篩選" Command="{Binding SelectAllFilteredCommand}"
+                                            Style="{StaticResource SecondaryButtonStyle}" Padding="8,3" Margin="0,0,6,0" FontSize="11.5" FontWeight="Normal"/>
+                                    <Button Content="取消全選" Command="{Binding ClearSelectionCommand}"
+                                            Style="{StaticResource SecondaryButtonStyle}" Padding="8,3" Margin="0,0,6,0" FontSize="11.5" FontWeight="Normal"/>
+                                    <Button Content="僅選超標" Command="{Binding SelectAlertsOnlyCommand}"
+                                            Style="{StaticResource SecondaryButtonStyle}" Padding="8,3" FontSize="11.5" FontWeight="Normal" Foreground="#C62828"/>
+                                </StackPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding CheckedCount, StringFormat=已勾選：{0} 筆}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"
+                                           Foreground="#0F766E" FontWeight="SemiBold" Margin="0,0,4,0"/>
+                            </DockPanel>
+
+                            <!-- DataGrid 1：即時 AQI -->
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding FilteredAqiItems}"
+                                      Visibility="{Binding IsAqiView, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="{Binding IsAlert, Converter={StaticResource AlertToRowBrushConverter}}"/>
+                                        <Setter Property="ToolTip" Value="{Binding AlertReason}"/>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridCheckBoxColumn Header="選" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="34"/>
+                                    <DataGridTemplateColumn Header="★" Width="34">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="{Binding FavoriteStarText}"
+                                                        Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                                        Foreground="#D97706" FontSize="14" Padding="0" ToolTip="加入/取消關注測站"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="測站" Binding="{Binding sitename}" IsReadOnly="True" Width="64"/>
+                                    <DataGridTextColumn Header="縣市" Binding="{Binding county}" IsReadOnly="True" Width="68"/>
+                                    <DataGridTextColumn Header="AQI" Binding="{Binding aqi}" IsReadOnly="True" Width="48"/>
+                                    <DataGridTemplateColumn Header="等級狀態" Width="115">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{Binding AqiColorHex, Converter={StaticResource LevelToGlassBrushConverter}}"
+                                                        BorderBrush="#77FFFFFF" BorderThickness="1"
+                                                        CornerRadius="10" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="{Binding AqiColorHex, Converter={StaticResource LevelToGlowColorConverter}}"
+                                                                          ShadowDepth="0" BlurRadius="8" Opacity="0.48" RenderingBias="Performance"/>
+                                                    </Border.Effect>
+                                                    <TextBlock Text="{Binding DisplayStatus}" FontSize="11" FontWeight="SemiBold"
+                                                               Foreground="{Binding AqiColorHex, Converter={StaticResource LevelToForegroundConverter}}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="PM2.5" Binding="{Binding pm25}" IsReadOnly="True" Width="54"/>
+                                    <DataGridTextColumn Header="PM10" Binding="{Binding pm10}" IsReadOnly="True" Width="50"/>
+                                    <DataGridTextColumn Header="關聯UVI" Binding="{Binding LinkedUvi, Converter={StaticResource NullableDoubleConverter}, ConverterParameter=0.00}" IsReadOnly="True" Width="66"/>
+                                    <DataGridTextColumn Header="UV比對" Binding="{Binding UviMatchMode}" IsReadOnly="True" Width="66"/>
+                                    <DataGridTextColumn Header="主要污染物" Binding="{Binding pollutant}" IsReadOnly="True" Width="88"/>
+                                    <DataGridTextColumn Header="警示" Binding="{Binding AlertReason}" IsReadOnly="True" Width="130"/>
+                                    <DataGridTextColumn Header="發布時間" Binding="{Binding publishtime}" IsReadOnly="True" Width="135"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <!-- DataGrid 2：即時紫外線 UVI -->
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding FilteredUvItems}"
+                                      Visibility="{Binding IsUvView, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="{Binding IsAlert, Converter={StaticResource AlertToRowBrushConverter}}"/>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridCheckBoxColumn Header="選" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="34"/>
+                                    <DataGridTemplateColumn Header="★" Width="34">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="{Binding FavoriteStarText}"
+                                                        Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                                        Foreground="#D97706" FontSize="14" Padding="0" ToolTip="加入/取消關注測站"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="測站" Binding="{Binding sitename}" IsReadOnly="True" Width="72"/>
+                                    <DataGridTextColumn Header="縣市" Binding="{Binding county}" IsReadOnly="True" Width="72"/>
+                                    <DataGridTextColumn Header="UVI" Binding="{Binding uvi}" IsReadOnly="True" Width="58"/>
+                                    <DataGridTemplateColumn Header="UV 分級" Width="86">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{Binding UviColorHex, Converter={StaticResource LevelToGlassBrushConverter}}"
+                                                        BorderBrush="#77FFFFFF" BorderThickness="1"
+                                                        CornerRadius="10" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="{Binding UviColorHex, Converter={StaticResource LevelToGlowColorConverter}}"
+                                                                          ShadowDepth="0" BlurRadius="8" Opacity="0.48" RenderingBias="Performance"/>
+                                                    </Border.Effect>
+                                                    <TextBlock Text="{Binding UviLevel}" FontSize="11" FontWeight="SemiBold"
+                                                               Foreground="{Binding UviColorHex, Converter={StaticResource LevelToForegroundConverter}}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="發布單位" Binding="{Binding unit}" IsReadOnly="True" Width="86"/>
+                                    <DataGridTextColumn Header="經度" Binding="{Binding LongitudeDecimal, Converter={StaticResource NullableDoubleConverter}, ConverterParameter=0.0000}" IsReadOnly="True" Width="74"/>
+                                    <DataGridTextColumn Header="緯度" Binding="{Binding LatitudeDecimal, Converter={StaticResource NullableDoubleConverter}, ConverterParameter=0.0000}" IsReadOnly="True" Width="74"/>
+                                    <DataGridTextColumn Header="警示" Binding="{Binding AlertReason}" IsReadOnly="True" Width="110"/>
+                                    <DataGridTextColumn Header="更新時間" Binding="{Binding datacreationdate}" IsReadOnly="True" Width="125"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <!-- DataGrid 3：歷史小時趨勢 -->
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding FilteredHistoryItems}"
+                                      Visibility="{Binding IsHistoryView, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="{Binding IsAlert, Converter={StaticResource AlertToRowBrushConverter}}"/>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridCheckBoxColumn Header="選" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="38"/>
+                                    <DataGridTextColumn Header="測站" Binding="{Binding sitename}" IsReadOnly="True" Width="68"/>
+                                    <DataGridTextColumn Header="縣市" Binding="{Binding county}" IsReadOnly="True" Width="68"/>
+                                    <DataGridTextColumn Header="觀測時間" Binding="{Binding DisplayTime}" IsReadOnly="True" Width="96"/>
+                                    <DataGridTextColumn Header="AQI" Binding="{Binding aqi}" IsReadOnly="True" Width="48"/>
+                                    <DataGridTextColumn Header="狀態" Binding="{Binding status}" IsReadOnly="True" Width="90"/>
+                                    <DataGridTextColumn Header="PM2.5" Binding="{Binding pm25}" IsReadOnly="True" Width="54"/>
+                                    <DataGridTextColumn Header="PM10" Binding="{Binding pm10}" IsReadOnly="True" Width="54"/>
+                                    <DataGridTextColumn Header="O3" Binding="{Binding o3}" IsReadOnly="True" Width="48"/>
+                                    <DataGridTextColumn Header="警示" Binding="{Binding AlertReason}" IsReadOnly="True" Width="120"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <!-- DataGrid 4：縣市綜合比較（AQI × UVI） -->
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding FilteredCountyItems}"
+                                      Visibility="{Binding IsCountyView, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="{Binding IsAlert, Converter={StaticResource AlertToRowBrushConverter}}"/>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.Columns>
+                                    <DataGridCheckBoxColumn Header="選" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="38"/>
+                                    <DataGridTextColumn Header="縣市" Binding="{Binding County}" IsReadOnly="True" Width="74"/>
+                                    <DataGridTextColumn Header="AQI站數" Binding="{Binding AqiStationCount}" IsReadOnly="True" Width="64"/>
+                                    <DataGridTextColumn Header="平均AQI" Binding="{Binding AverageAqi, StringFormat=0.0}" IsReadOnly="True" Width="66"/>
+                                    <DataGridTextColumn Header="最高AQI" Binding="{Binding MaxAqi, StringFormat=0}" IsReadOnly="True" Width="66"/>
+                                    <DataGridTextColumn Header="最高測站" Binding="{Binding MaxAqiSiteName}" IsReadOnly="True" Width="72"/>
+                                    <DataGridTextColumn Header="平均PM2.5" Binding="{Binding AveragePm25, StringFormat=0.0}" IsReadOnly="True" Width="74"/>
+                                    <DataGridTextColumn Header="平均UVI" Binding="{Binding UviDisplay}" IsReadOnly="True" Width="66"/>
+                                    <DataGridTextColumn Header="超標站數" Binding="{Binding AlertStationCount}" IsReadOnly="True" Width="66"/>
+                                    <DataGridTextColumn Header="整體等級" Binding="{Binding AqiLevel}" IsReadOnly="True" Width="110"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Tab 2：承襲 ver2 原始 JSON 顯示區 -->
+                    <TabItem Header="原始 JSON（承襲 ver2）" FontSize="12.5" FontWeight="SemiBold">
+                        <Grid Margin="2,6,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                <TextBlock Text="格式化 JSON 內容（唯讀檢視）" VerticalAlignment="Center" FontSize="12" Foreground="#475569" FontWeight="Normal"/>
+                                <Button DockPanel.Dock="Right" Content="複製 JSON" Command="{Binding CopyRawJsonCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}" Padding="10,3" FontSize="11.5" FontWeight="Normal" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <TextBox Grid.Row="1" Text="{Binding RawJsonDisplay, Mode=OneWay}"
+                                     Background="#FFFBEB" FontFamily="Consolas" FontSize="12.5"
+                                     IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                                     HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"
+                                     Padding="8" BorderBrush="#E2E8F0"/>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- Tab 3：超標警示事件日誌（v2.1 新增） -->
+                    <TabItem Header="{Binding AlertLogTabHeader}" FontSize="12.5" FontWeight="SemiBold">
+                        <Grid Margin="2,6,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                                <TextBlock Text="自動記錄超標事件（依時間/測站/原因去重，最多保留 500 筆）"
+                                           VerticalAlignment="Center" FontSize="11.5" Foreground="#475569" FontWeight="Normal"/>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="匯出日誌 CSV" Command="{Binding ExportAlertLogsCommand}"
+                                            Style="{StaticResource SecondaryButtonStyle}" Padding="9,3" Margin="0,0,6,0" FontSize="11.5" FontWeight="Normal"/>
+                                    <Button Content="清除紀錄" Command="{Binding ClearAlertLogsCommand}"
+                                            Style="{StaticResource SecondaryButtonStyle}" Padding="9,3" FontSize="11.5" FontWeight="Normal" Foreground="#C62828"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding AlertLogs}" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="紀錄時間" Binding="{Binding DisplayRecordedAt}" Width="96"/>
+                                    <DataGridTextColumn Header="資料集" Binding="{Binding Dataset}" Width="72"/>
+                                    <DataGridTextColumn Header="縣市" Binding="{Binding County}" Width="66"/>
+                                    <DataGridTextColumn Header="測站" Binding="{Binding SiteName}" Width="64"/>
+                                    <DataGridTextColumn Header="數值摘要" Binding="{Binding MetricSummary}" Width="125"/>
+                                    <DataGridTextColumn Header="超標原因" Binding="{Binding Reason}" Width="150"/>
+                                    <DataGridTextColumn Header="觀測時間" Binding="{Binding DataTimestamp}" Width="125"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Border>
+
+            <!-- 中間可拖曳分隔條 -->
+            <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"/>
+
+            <!-- 右側：多頁籤視覺化分析區（液態玻璃容器） -->
+            <Border Grid.Column="2" Style="{StaticResource GlassPanelStyle}" Padding="6">
+                <TabControl BorderThickness="0" Background="Transparent">
+                    <!-- 右 Tab 1：LiveCharts2 指標趨勢圖 -->
+                    <TabItem Header="指標趨勢圖" FontSize="12.5" FontWeight="SemiBold">
+                        <Grid Margin="2,6,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 圖表類型與閾值線開關 -->
+                            <Border Grid.Row="0" Background="#F8FAFC" BorderBrush="{StaticResource BorderBrushLight}"
+                                    BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,0,6">
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Content="顯示警示基準線" IsChecked="{Binding ShowThresholdLine}"
+                                              VerticalAlignment="Center" Foreground="#C62828" FontWeight="SemiBold" FontSize="12"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="圖表類型：" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <RadioButton Content="直條圖 (Column)" GroupName="ChartTypeGroup" Margin="0,0,14,0" FontSize="12.5" FontWeight="Normal"
+                                                     IsChecked="{Binding SelectedChartType, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Column}"/>
+                                        <RadioButton Content="折線圖 (Line)" GroupName="ChartTypeGroup" Margin="0,0,14,0" FontSize="12.5" FontWeight="Normal"
+                                                     IsChecked="{Binding SelectedChartType, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Line}"/>
+                                        <RadioButton Content="堆疊長條圖" GroupName="ChartTypeGroup" Margin="0,0,14,0" FontSize="12.5" FontWeight="Normal"
+                                                     IsChecked="{Binding SelectedChartType, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=StackedColumn}"/>
+                                        <RadioButton Content="散佈圖" GroupName="ChartTypeGroup" FontSize="12.5" FontWeight="Normal"
+                                                     IsChecked="{Binding SelectedChartType, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Scatter}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- LiveCharts2 CartesianChart（高對比磨砂保護區） -->
+                            <Border Grid.Row="1" Style="{StaticResource HighContrastGlassSurfaceStyle}"
+                                    Padding="8" Margin="0,0,0,6">
+                                <lvc:CartesianChart Series="{Binding ChartSeries}"
+                                                    XAxes="{Binding XAxes}"
+                                                    YAxes="{Binding YAxes}"
+                                                    Sections="{Binding ChartSections}"
+                                                    LegendPosition="Top"
+                                                    ZoomMode="X"
+                                                    TooltipPosition="Top"/>
+                            </Border>
+
+                            <!-- 動態欄位勾選區（承襲並升級 ver2） -->
+                            <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="{StaticResource BorderBrushLight}"
+                                    BorderThickness="1" CornerRadius="6" Padding="10,7">
+                                <StackPanel>
+                                    <TextBlock Text="選擇要呈現的圖表欄位（支援多指標疊加；單選 AQI/UVI 直條圖時自動依官方等級分色）"
+                                               FontSize="12" FontWeight="SemiBold" Foreground="#1565C0" Margin="0,0,0,4"/>
+                                    <ItemsControl ItemsSource="{Binding ChartFieldOptions}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding DisplayName}"
+                                                          Margin="0,2,14,2" FontSize="12" FontWeight="Normal"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 右 Tab 2：互動式台灣測站地理分佈圖（v2.1 新增） -->
+                    <TabItem Header="台灣測站地理分佈圖" FontSize="12.5" FontWeight="SemiBold">
+                        <Grid Margin="2,6,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                                <views:TaiwanMapControl Points="{Binding MapPoints}"
+                                                        StationClickedCommand="{Binding FocusMapStationCommand}"/>
+                            </Border>
+                            <Border Grid.Row="1" Background="#F1F5F9" BorderBrush="{StaticResource BorderBrushLight}"
+                                    BorderThickness="1" CornerRadius="5" Padding="10,6" Margin="0,6,0,0">
+                                <TextBlock Text="{Binding SelectedMapStationSummary}" FontSize="12" Foreground="#1E293B" FontWeight="Normal" TextWrapping="Wrap"/>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <!-- 右 Tab 3：分級圓餅圖、描述性統計與健康防護建議（v2.1 新增） -->
+                    <TabItem Header="圓餅圖與統計分析" FontSize="12.5" FontWeight="SemiBold">
+                        <Grid Margin="2,6,2,2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1.15*"/>
+                                <RowDefinition Height="0.85*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.05*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="1.15*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 左上：LiveCharts2 等級分佈圓餅圖（高對比保護區） -->
+                                <Border Grid.Column="0" Style="{StaticResource HighContrastGlassSurfaceStyle}" Padding="8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Text="目前篩選測站等級分佈" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" Margin="2,0,0,4"/>
+                                        <lvc:PieChart Grid.Row="1" Series="{Binding PieSeries}" LegendPosition="Right"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- 右上：智慧健康防護建議卡 -->
+                                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="{StaticResource BorderBrushLight}"
+                                        BorderThickness="1" CornerRadius="6" Padding="12,10">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <DockPanel Margin="0,0,0,6">
+                                                <Border DockPanel.Dock="Right" Background="{Binding CurrentAdvisory.BadgeColorHex, Converter={StaticResource LevelToGlassBrushConverter}}"
+                                                        BorderBrush="#77FFFFFF" BorderThickness="1"
+                                                        CornerRadius="10" Padding="10,2">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="{Binding CurrentAdvisory.BadgeColorHex, Converter={StaticResource LevelToGlowColorConverter}}"
+                                                                          ShadowDepth="0" BlurRadius="9" Opacity="0.5" RenderingBias="Performance"/>
+                                                    </Border.Effect>
+                                                    <TextBlock Text="{Binding CurrentAdvisory.OverallLevel}" FontSize="11" FontWeight="Bold"
+                                                               Foreground="{Binding CurrentAdvisory.BadgeColorHex, Converter={StaticResource LevelToForegroundConverter}}"/>
+                                                </Border>
+                                                <TextBlock Text="智慧健康防護建議" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding CurrentAdvisory.Headline}" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                            <TextBlock Text="• 一般民眾：" FontSize="11.5" FontWeight="Bold" Foreground="#1565C0"/>
+                                            <TextBlock Text="{Binding CurrentAdvisory.GeneralPublicAdvice}" FontSize="11.5" FontWeight="Normal" Foreground="#334155" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 敏感族群：" FontSize="11.5" FontWeight="Bold" Foreground="#C62828"/>
+                                            <TextBlock Text="{Binding CurrentAdvisory.SensitiveGroupAdvice}" FontSize="11.5" FontWeight="Normal" Foreground="#334155" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 紫外線防護：" FontSize="11.5" FontWeight="Bold" Foreground="#6A1B9A"/>
+                                            <TextBlock Text="{Binding CurrentAdvisory.UvProtectionAdvice}" FontSize="11.5" FontWeight="Normal" Foreground="#334155" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                            <Border Background="#F1F5F9" CornerRadius="4" Padding="8,5">
+                                                <TextBlock Text="{Binding CurrentAdvisory.FocusStationSummary}" FontSize="11" FontWeight="SemiBold" Foreground="#334155" TextWrapping="Wrap"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+
+                            <!-- 下方：描述性統計指標表 -->
+                            <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource BorderBrushLight}"
+                                    BorderThickness="1" CornerRadius="6" Padding="6">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="描述性統計分析摘要（依目前篩選結果即時計算）"
+                                               FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" Margin="2,0,0,6"/>
+                                    <DataGrid Grid.Row="1" ItemsSource="{Binding StatisticsRows}" IsReadOnly="True">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="指標" Binding="{Binding MetricName}" Width="100"/>
+                                            <DataGridTextColumn Header="單位" Binding="{Binding Unit}" Width="56"/>
+                                            <DataGridTextColumn Header="有效/總數" Width="76">
+                                                <DataGridTextColumn.Binding>
+                                                    <MultiBinding StringFormat="{}{0}/{1}">
+                                                        <Binding Path="ValidCount"/>
+                                                        <Binding Path="TotalCount"/>
+                                                    </MultiBinding>
+                                                </DataGridTextColumn.Binding>
+                                            </DataGridTextColumn>
+                                            <DataGridTextColumn Header="缺失率" Binding="{Binding MissingRateText}" Width="62"/>
+                                            <DataGridTextColumn Header="最小值" Binding="{Binding Min, StringFormat=0.##}" Width="62"/>
+                                            <DataGridTextColumn Header="平均數" Binding="{Binding Mean, StringFormat=0.##}" Width="66"/>
+                                            <DataGridTextColumn Header="中位數" Binding="{Binding Median, StringFormat=0.##}" Width="66"/>
+                                            <DataGridTextColumn Header="標準差" Binding="{Binding StdDev, StringFormat=0.##}" Width="66"/>
+                                            <DataGridTextColumn Header="P90" Binding="{Binding P90, StringFormat=0.##}" Width="62"/>
+                                            <DataGridTextColumn Header="最大值" Binding="{Binding Max, StringFormat=0.##}" Width="66"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Border>
+        </Grid>
+
+        <!-- 列 5：底部磨砂玻璃 StatusBar -->
+        <StatusBar Grid.Row="5" Background="{DynamicResource GlassCardBackgroundBrush}"
+                   BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,1,0,0"
+                   Padding="8,4" FontSize="12">
+            <StatusBarItem>
+                <Border Background="{Binding DataSourceBadgeColor, Converter={StaticResource LevelToBrushConverter}}"
+                        CornerRadius="4" Padding="7,2">
+                    <TextBlock Text="{Binding DataSourceBadgeText}" Foreground="White" FontWeight="SemiBold" FontSize="11"/>
+                </Border>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock Text="{Binding LastUpdatedText, StringFormat=更新時間：{0}}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock Text="{Binding ElapsedMsText, StringFormat=耗時：{0}}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock Text="{Binding CleanedQualityText}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock Text="{Binding AutoRefreshStatusText}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding StatusBarMessage}" Foreground="#1E293B" TextTrimming="CharacterEllipsis"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- 全畫面 LoadingOverlay（承襲 ver2） -->
+        <Grid Grid.Row="0" Grid.RowSpan="6" Background="#77000000"
+              Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Border Width="340" Height="116" Background="White" CornerRadius="10"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    BorderBrush="#1565C0" BorderThickness="2" Padding="20">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding LoadingMessage}" FontSize="14" FontWeight="Bold"
+                               Foreground="#0F172A" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <ProgressBar IsIndeterminate="True" Height="14" Foreground="#1565C0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

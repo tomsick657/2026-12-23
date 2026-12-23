@@ -1,0 +1,182 @@
+<Window x:Class="WpfApp1.Views.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="系統設定與警示閾值管理" Height="680" Width="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip"
+        FontFamily="Microsoft JhengHei UI">
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E2EEFA" Offset="0.0"/>
+            <GradientStop Color="#F1F6FC" Offset="0.5"/>
+            <GradientStop Color="#E4F2F2" Offset="1.0"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="系統設定與警示閾值管理" FontSize="18" FontWeight="Bold"
+                   Foreground="#0F172A" Margin="0,0,0,10"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- 1. 警示閾值設定 -->
+                <GroupBox Header="1. 超標警示閾值設定（儲存後立即重新標示圖表與表格）" FontWeight="SemiBold"
+                          Padding="12" Margin="0,0,0,10" Background="White">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="AQI 警示門檻 (≥)" FontWeight="Normal" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding AqiAlertThreshold, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontWeight="Normal"/>
+                            <TextBlock Text="預設 100（對敏感族群不健康）" FontSize="11" Foreground="#64748B" FontWeight="Normal" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="PM2.5 警示門檻 (μg/m³ ≥)" FontWeight="Normal" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Pm25AlertThreshold, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontWeight="Normal"/>
+                            <TextBlock Text="預設 35" FontSize="11" Foreground="#64748B" FontWeight="Normal" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="UVI 警示門檻 (≥)" FontWeight="Normal" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding UviAlertThreshold, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontWeight="Normal"/>
+                            <TextBlock Text="預設 8（過量級）" FontSize="11" Foreground="#64748B" FontWeight="Normal" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- 2. 自動更新與連線參數 -->
+                <GroupBox Header="2. 自動更新排程與連線重試策略" FontWeight="SemiBold"
+                          Padding="12" Margin="0,0,0,10" Background="White">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <CheckBox Content="啟用定時自動更新" IsChecked="{Binding AutoRefreshEnabled}" FontWeight="Normal" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="間隔（分鐘）：" VerticalAlignment="Center" FontWeight="Normal"/>
+                                <TextBox Text="{Binding AutoRefreshIntervalMinutes, UpdateSourceTrigger=PropertyChanged}" Width="60" Padding="5,3" FontWeight="Normal"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="HTTP 逾時（秒）" FontWeight="Normal" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding HttpTimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontWeight="Normal"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="最大重試次數（退避）" FontWeight="Normal" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding MaxRetryCount, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontWeight="Normal"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- 3. 開放資料 API 設定 -->
+                <GroupBox Header="3. 政府開放資料 API 與金鑰管理" FontWeight="SemiBold"
+                          Padding="12" Margin="0,0,0,10" Background="White">
+                    <StackPanel>
+                        <TextBlock Text="環境部 API Key（可替換為個人申請金鑰以取得獨立每日配額）：" FontWeight="Normal" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding ApiKey, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontFamily="Consolas" FontWeight="Normal" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="即時 AQI 端點範本（aqx_p_432）：" FontWeight="Normal" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding AqiApiUrlTemplate, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontFamily="Consolas" FontSize="11.5" FontWeight="Normal" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="即時紫外線 UVI 端點範本（uv_s_01）：" FontWeight="Normal" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding UvApiUrlTemplate, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontFamily="Consolas" FontSize="11.5" FontWeight="Normal" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="歷史小時 AQI 端點範本（aqx_p_488）：" FontWeight="Normal" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding HistoryApiUrlTemplate, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontFamily="Consolas" FontSize="11.5" FontWeight="Normal" Margin="0,0,0,8"/>
+
+                        <CheckBox Content="啟用「模擬離線模式」（勾選後更新將直接演練快取／備援降級流程）"
+                                  IsChecked="{Binding SimulateOfflineMode}" FontWeight="Normal" Foreground="#B45309"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 4. 匯出預設與本機快取 -->
+                <GroupBox Header="4. 匯出預設路徑與本機快取管理" FontWeight="SemiBold"
+                          Padding="12" Margin="0,0,0,6" Background="White">
+                    <StackPanel>
+                        <TextBlock Text="預設匯出資料夾：" FontWeight="Normal" Margin="0,0,0,4"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding DefaultExportDirectory, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" FontWeight="Normal" Margin="0,0,6,0"/>
+                            <Button Grid.Column="1" Content="瀏覽..." Command="{Binding BrowseExportFolderCommand}" Style="{StaticResource SecondaryButtonStyle}" FontWeight="Normal"/>
+                        </Grid>
+
+                        <DockPanel Margin="0,2,0,4">
+                            <Button DockPanel.Dock="Right" Content="清除快取" Command="{Binding ClearCacheCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" FontWeight="Normal" Padding="10,4"/>
+                            <TextBlock Text="{Binding CacheStatsText}" VerticalAlignment="Center" FontWeight="Normal" Foreground="#334155" FontSize="12"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding SettingsFilePath, StringFormat=設定檔位置：{0}}" FontSize="11" Foreground="#64748B" FontWeight="Normal" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 5. 液態玻璃視覺與效能設定（v2.2 新增） -->
+                <GroupBox Header="5. 液態玻璃（Liquid Glass）視覺與效能設定" FontWeight="SemiBold"
+                          Padding="12" Margin="0,0,0,6" Background="#DFFFFFFF">
+                    <StackPanel>
+                        <CheckBox Content="啟用液態玻璃動態極光與光影特效（取消勾選即切換至「高效能／省電模式」）"
+                                  IsChecked="{Binding EnableLiquidGlassEffects}" FontWeight="Normal" Foreground="#0D47A1" Margin="0,0,0,10"/>
+                        <Grid IsEnabled="{Binding EnableLiquidGlassEffects}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="18"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="18"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <DockPanel Margin="0,0,0,2">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding GlassBlurLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="#1565C0"/>
+                                    <TextBlock Text="背景模糊半徑" FontWeight="Normal" FontSize="12"/>
+                                </DockPanel>
+                                <Slider Minimum="20" Maximum="120" Value="{Binding GlassBlurRadius}" TickFrequency="10"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <DockPanel Margin="0,0,0,2">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding GlassOpacityLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="#1565C0"/>
+                                    <TextBlock Text="玻璃不透明度" FontWeight="Normal" FontSize="12"/>
+                                </DockPanel>
+                                <Slider Minimum="0.60" Maximum="0.96" Value="{Binding GlassOpacity}" TickFrequency="0.04"/>
+                                <TextBlock Text="表格/圖表自動保底 ≥91%" FontSize="10.5" Foreground="#64748B" FontWeight="Normal"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <DockPanel Margin="0,0,0,2">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding GlowIntensityLabel}" FontSize="11.5" FontWeight="SemiBold" Foreground="#1565C0"/>
+                                    <TextBlock Text="光暈與投影強度" FontWeight="Normal" FontSize="12"/>
+                                </DockPanel>
+                                <Slider Minimum="0.0" Maximum="1.0" Value="{Binding GlowIntensity}" TickFrequency="0.05"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Foreground="#0F766E" FontSize="12.5" Margin="0,8,0,4"/>
+
+        <DockPanel Grid.Row="3" Margin="0,6,0,0">
+            <Button DockPanel.Dock="Left" Content="還原預設值" Command="{Binding ResetDefaultsCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButtonStyle}" Width="90" Margin="0,0,8,0"/>
+                <Button Content="儲存設定" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButtonStyle}" Width="110"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

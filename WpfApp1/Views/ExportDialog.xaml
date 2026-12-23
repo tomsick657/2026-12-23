@@ -1,0 +1,146 @@
+<Window x:Class="WpfApp1.Views.ExportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:WpfApp1.Models"
+        Title="部分資料匯出與存檔" Height="560" Width="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip"
+        FontFamily="Microsoft JhengHei UI">
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E2EEFA" Offset="0.0"/>
+            <GradientStop Color="#F1F6FC" Offset="0.5"/>
+            <GradientStop Color="#E4F2F2" Offset="1.0"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 標題與資料集摘要 -->
+        <Border Grid.Row="0" Style="{StaticResource GlassPanelStyle}"
+                Padding="12,10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="匯出監測資料" FontSize="18" FontWeight="Bold" Foreground="#0F172A"/>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Text="資料集：" Foreground="#64748B" FontSize="12.5"/>
+                    <TextBlock Text="{Binding DatasetDisplayName}" FontWeight="SemiBold" Foreground="#1565C0" FontSize="12.5" Margin="0,0,16,0"/>
+                    <TextBlock Text="篩選摘要：" Foreground="#64748B" FontSize="12.5"/>
+                    <TextBlock Text="{Binding FilterSummary}" Foreground="#334155" FontSize="12.5"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 雙欄設定區 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左欄：格式、範圍、路徑 -->
+            <StackPanel Grid.Column="0">
+                <GroupBox Header="1. 匯出範圍" FontWeight="SemiBold" Padding="10" Margin="0,0,0,10" Background="White">
+                    <StackPanel>
+                        <RadioButton IsChecked="{Binding ExportOnlyChecked}" GroupName="ScopeGroup" Margin="0,2,0,6">
+                            <TextBlock>
+                                <Run Text="僅匯出已勾選的資料列（"/>
+                                <Run Text="{Binding CheckedCount, Mode=OneWay}" FontWeight="Bold" Foreground="#1565C0"/>
+                                <Run Text=" 筆）"/>
+                            </TextBlock>
+                        </RadioButton>
+                        <RadioButton Content="{Binding FilteredCount, StringFormat=目前篩選結果全部資料（{0} 筆）}"
+                                     x:Name="AllFilteredRadio" GroupName="ScopeGroup" Margin="0,2,0,2"
+                                     Checked="AllFilteredRadio_Checked" Unchecked="AllFilteredRadio_Unchecked"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="2. 檔案格式" FontWeight="SemiBold" Padding="10" Margin="0,0,0,10" Background="White">
+                    <StackPanel>
+                        <RadioButton Content="CSV (.csv) — 含 UTF-8 BOM 防 Excel 中文亂碼"
+                                     IsChecked="{Binding SelectedFormat, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Csv}"
+                                     GroupName="FormatGroup" Margin="0,2,0,6" FontWeight="Normal"/>
+                        <RadioButton Content="JSON (.json) — 含 metadata 摘要與中文原字"
+                                     IsChecked="{Binding SelectedFormat, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Json}"
+                                     GroupName="FormatGroup" Margin="0,2,0,6" FontWeight="Normal"/>
+                        <RadioButton Content="Excel (.xlsx) — 雙工作表、自動篩選、超標淡紅標記"
+                                     IsChecked="{Binding SelectedFormat, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Excel}"
+                                     GroupName="FormatGroup" Margin="0,2,0,2" FontWeight="Normal"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="3. 存檔路徑（預設含時間戳檔名）" FontWeight="SemiBold" Padding="10" Background="White">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}"
+                                     Padding="6,5" FontSize="12" Margin="0,0,6,0" FontWeight="Normal"/>
+                            <Button Grid.Column="1" Content="瀏覽..." Command="{Binding BrowsePathCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" FontWeight="Normal"/>
+                        </Grid>
+                        <TextBlock Text="※ 若目標檔案已存在，將於確認匯出前詢問是否覆寫。"
+                                   FontSize="11.5" Foreground="#64748B" Margin="0,6,0,0" FontWeight="Normal"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+
+            <!-- 右欄：欄位勾選 -->
+            <GroupBox Grid.Column="2" Header="{Binding SelectedColumnCount, StringFormat=4. 選取匯出欄位（已選 {0} 欄）}"
+                      FontWeight="SemiBold" Padding="10" Background="White">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="全選" Command="{Binding SelectAllColumnsCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0" FontWeight="Normal" Padding="8,4"/>
+                        <Button Content="清空" Command="{Binding ClearAllColumnsCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0" FontWeight="Normal" Padding="8,4"/>
+                        <Button Content="重設預設" Command="{Binding ResetDefaultColumnsCommand}" Style="{StaticResource SecondaryButtonStyle}" FontWeight="Normal" Padding="8,4"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Columns}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Header}"
+                                              Margin="2,4" FontWeight="Normal" FontSize="12.5"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <!-- 狀態提示 -->
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Foreground="#C62828" FontSize="12.5"
+                   Margin="0,10,0,6" TextWrapping="Wrap"/>
+
+        <!-- 底部按鈕列 -->
+        <Grid Grid.Row="3" Margin="0,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="13" Foreground="#334155">
+                <Run Text="預計匯出："/>
+                <Run Text="{Binding TargetRowCount, Mode=OneWay}" FontWeight="Bold" Foreground="#1565C0"/>
+                <Run Text=" 筆 × "/>
+                <Run Text="{Binding SelectedColumnCount, Mode=OneWay}" FontWeight="Bold" Foreground="#1565C0"/>
+                <Run Text=" 欄"/>
+            </TextBlock>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="取消" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                        Width="90" Margin="0,0,8,0"/>
+                <Button Content="立即匯出存檔" Click="ExportButton_Click" Style="{StaticResource AccentButtonStyle}"
+                        Width="130" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

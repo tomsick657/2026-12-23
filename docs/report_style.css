@@ -1,0 +1,191 @@
+/* 台灣環境開放資料即時監測與分析系統 — 期末專題報告列印樣式 (A4 PDF 友善) */
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  color: #1e293b;
+  background-color: #ffffff;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+h1, h2, h3, h4 {
+  color: #0d47a1;
+  font-weight: 700;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 20pt;
+  border-bottom: 3px solid #1565c0;
+  padding-bottom: 6px;
+  margin-top: 28px;
+}
+
+h2 {
+  font-size: 14.5pt;
+  border-left: 4px solid #1976d2;
+  padding-left: 10px;
+  margin-top: 22px;
+}
+
+h3 {
+  font-size: 12pt;
+  color: #0f172a;
+  margin-top: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 9.2pt;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  page-break-inside: avoid;
+}
+
+th {
+  background-color: #1565c0;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid #0d47a1;
+}
+
+td {
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9pt;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+pre {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #1565c0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 8.5pt;
+  line-height: 1.45;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+blockquote {
+  border-left: 4px solid #00897b;
+  background-color: #f0fdfa;
+  margin: 12px 0;
+  padding: 8px 14px;
+  color: #134e4a;
+}
+
+/* 標準化截圖占位框 */
+.screenshot-placeholder {
+  border: 2px dashed #64748b;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  page-break-inside: avoid;
+}
+
+.screenshot-placeholder .fig-header {
+  font-weight: 700;
+  color: #0d47a1;
+  font-size: 11pt;
+  margin-bottom: 6px;
+}
+
+.screenshot-placeholder .fig-badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 8.5pt;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.screenshot-placeholder img {
+  display: block;
+  max-width: 100%;
+  margin: 10px auto 0 auto;
+  border: 1px solid #cbd5e1;
+}
+
+.cover-box {
+  border: 2px solid #0d47a1;
+  border-radius: 10px;
+  padding: 36px 28px;
+  text-align: center;
+  margin: 16px 0 28px 0;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  page-break-after: always;
+}
+
+.cover-box h1 {
+  border: none;
+  font-size: 23pt;
+  color: #0d47a1;
+  margin-bottom: 8px;
+}
+
+.cover-meta {
+  text-align: left;
+  width: 82%;
+  margin: 24px auto 0 auto;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+@media print {
+  body {
+    padding: 0;
+    max-width: none;
+  }
+  a {
+    color: #0d47a1;
+    text-decoration: none;
+  }
+  .screenshot-placeholder {
+    border-color: #475569;
+  }
+}
